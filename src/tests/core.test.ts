@@ -16,6 +16,12 @@ import {
 import { InputValidationError, normalizeTargetUrl, validateInput } from '../utils/validate.js';
 
 test('validateInput & normalizeTargetUrl handle single url, batch urls, defaults, and restricted hosts', () => {
+  const defaults = validateInput({});
+  assert.equal(defaults.seedUrls.length, 5);
+
+  const explicitEmpty = validateInput({ urls: [] });
+  assert.equal(explicitEmpty.seedUrls.length, 0);
+
   assert.equal(normalizeTargetUrl('docs.apify.com/platform#intro'), 'https://docs.apify.com/platform');
 
   const singleOverride = validateInput({

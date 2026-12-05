@@ -4,7 +4,7 @@ Convert any webpage, batch URL list, same-domain site tree, or XML sitemap into 
 
 Built in pure Node.js + TypeScript (`fetch` + `cheerio`) by **Apex Automation Labs**—**zero Playwright, zero Puppeteer, zero headless browsers**.
 
-### Verified Apify Cloud Benchmark (128 MB RAM)
+## Verified Apify Cloud Benchmark (128 MB RAM)
 - **Live Cloud Run (`Eulb9VPaP66yQNYcu`):** Crawled 5 real sites (`docs.apify.com/academy`, `modelcontextprotocol.io/introduction`, `hono.dev/docs/`, `simonwillison.net/`, `en.wikipedia.org/wiki/Model_Context_Protocol`) in **2.97s total** (**0.62s** crawl & extraction time), extracting **9,055 words** (**25,062 estimated tokens**) and discovering `/llms.txt` + `/llms-full.txt` across all 3 documentation domains.
 - **Memory Footprint:** **39.8 MB peak RAM** (`22.8 MB` average) inside a `128 MB` container.
 - **Compute Efficiency:** **`0.0001031` Compute Units** (`~0.0206 CU / 1,000 pages`, **\$0.0001536** platform cost, **99.1%+ net compute margin**).
@@ -209,7 +209,7 @@ Simple, predictable **Pay-Per-Event (PPE)** billing — **\$0.00 actor start fee
 Most documentation sites, blogs, wikis, and SSR marketing pages render full content in initial HTML. Skipping Chromium cuts RAM to **39.8 MB peak**, drops 5-site runtime to **2.97s**, and reduces cost to **\$1.00 / 1,000 pages** with **\$0 start fee**.
 
 **2. Are `404` pages, timeouts, or PDF/image URLs billed?**  
-No. The `page-extracted` event (`\$0.001`) only fires when `ok: true` and clean Markdown was extracted—errors and skipped non-HTML resources cost **\$0.00**.
+No. The `page-extracted` event (`$0.001`) only fires when `ok: true` and clean Markdown was extracted—errors and skipped non-HTML resources cost **\$0.00**.
 
 **3. How does automatic `/llms.txt` and `/llms-full.txt` detection work?**  
 Each unique origin is probed once per run for `/llms.txt`. The crawler verifies `text/plain` or Markdown content (rejecting SPA HTML soft-404 pages), parses sections/links, and also measures `/llms-full.txt` byte, word, and token counts if referenced.
@@ -218,7 +218,7 @@ Each unique origin is probed once per run for `/llms.txt`. The crawler verifies 
 Yes. Pass the root URL and switch `crawlMode` to `"sitemap"` (auto-discovers `/robots.txt` sitemaps and `/sitemap.xml`) or `"same_domain"` (breadth-first crawl up to `maxDepth` and `maxPages`).
 
 **5. Can I audit the same pages for broken links, `#fragment` anchors, and SEO health?**  
-Yes—use our companion [Technical SEO Broken Link Checker & Redirect Auditor](https://apify.com/deliberate_gratitude_shj/http-seo-link-auditor) (`\$2.00 / 1k pages`, 59.1 MB RAM) to validate every link, redirect hop, canonical tag, and JSON-LD block.
+Yes—use our companion [Technical SEO Broken Link Checker & Redirect Auditor](https://apify.com/deliberate_gratitude_shj/http-seo-link-auditor) (`$2.00 / 1k pages`, 59.1 MB RAM) to validate every link, redirect hop, canonical tag, and JSON-LD block.
 
 ---
 

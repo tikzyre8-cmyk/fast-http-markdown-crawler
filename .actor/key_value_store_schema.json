@@ -1,0 +1,12 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Run Summary & Diagnostics Key-Value Store Schema",
+  "collections": {
+    "runSummary": {
+      "title": "Run Summary",
+      "description": "Structured Markdown crawl summary including extracted pages, total words/tokens, /llms.txt discovery counts, and timing metrics.",
+      "keyPrefix": "RUN_SUMMARY",
+      "contentTypes": ["application/json"]
+    }
+  }
+}

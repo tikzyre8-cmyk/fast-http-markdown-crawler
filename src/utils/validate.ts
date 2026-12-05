@@ -209,6 +209,8 @@ export function validateInput(
     rawCandidates.push(...explicitStartUrls);
   } else if (explicitStartUrls.length > 0 && (explicitUrls.length === 0 || urlsAreSchemaDefaults)) {
     rawCandidates.push(...explicitStartUrls);
+  } else if (input.urls === undefined && input.startUrls === undefined) {
+    rawCandidates.push(...DEFAULT_SEED_URLS);
   } else {
     rawCandidates.push(...explicitUrls);
   }
