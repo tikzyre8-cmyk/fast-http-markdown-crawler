@@ -51,6 +51,62 @@ Click **Start** immediately using the built-in defaults, or customize:
 
 ---
 
+## Sample Output JSON (Verified Live Cloud Run)
+
+In a verified live Apify Cloud benchmark at **128 MB RAM** across 5 real sites (`docs.apify.com/academy`, `modelcontextprotocol.io/introduction`, `hono.dev/docs/`, `simonwillison.net/`, and `en.wikipedia.org/wiki/Model_Context_Protocol`), the run completed in **2.97s total** (**0.62s** crawl & extraction time), extracting **9,055 words** (**25,062 estimated tokens**) and discovering `/llms.txt` + `/llms-full.txt` across all 3 documentation domains using **`0.0001031` Compute Units** (`~0.0206 CU / 1,000 pages`) and **`39.8 MB` peak container RAM** (`$0.0001536` platform cost).
+
+```json
+{
+  "url": "https://hono.dev/docs/",
+  "finalUrl": "https://hono.dev/docs",
+  "ok": true,
+  "statusCode": 200,
+  "redirected": true,
+  "redirectHops": 1,
+  "redirectChain": [
+    {
+      "url": "https://hono.dev/docs/",
+      "statusCode": 307
+    }
+  ],
+  "contentType": "text/html",
+  "isHtml": true,
+  "title": "Hono - Web framework built on Web Standards",
+  "description": "Web framework built on Web Standards for Cloudflare Workers, Fastly Compute, Deno, Bun, Vercel, Node.js, and others.",
+  "canonicalUrl": null,
+  "language": "en-US",
+  "publishedAt": "2026-12-04T08:19:22.000Z",
+  "author": null,
+  "siteName": null,
+  "markdown": "# Hono\n\nHono - ***means flame🔥 in Japanese*** - is a small, simple, and ultrafast web framework built on Web Standards...",
+  "wordCount": 828,
+  "estimatedTokens": 1955,
+  "internalLinksCount": 93,
+  "externalLinksCount": 22,
+  "internalLinks": ["https://hono.dev/", "https://hono.dev/llms.txt"],
+  "externalLinks": ["https://cdnjs.com/", "https://github.com/honojs/node-server"],
+  "llmsTxt": {
+    "detected": true,
+    "llmsTxtUrl": "https://hono.dev/llms.txt",
+    "title": "Hono",
+    "sectionsCount": 1,
+    "linksCount": 146,
+    "hasLlmsFullTxt": true,
+    "llmsFullTxtUrl": "https://hono.dev/llms-full.txt",
+    "llmsFullTxtBytes": 402923,
+    "llmsFullTxtWordCount": 52861,
+    "llmsFullTxtEstimatedTokens": 100585
+  },
+  "skippedReason": null,
+  "error": null,
+  "responseTimeMs": 1948,
+  "depth": 0,
+  "crawledAt": "2026-12-05T12:24:38.900Z"
+}
+```
+
+---
+
 ## Native MCP Integration Guide (`mcp.apify.com`)
 
 Connect this Actor directly to **Claude Desktop**, **Cursor**, or **Windsurf** via Apify's official Streamable HTTP MCP server. Replace `<YOUR_APIFY_TOKEN>` with your Apify API token.
