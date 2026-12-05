@@ -1,0 +1,71 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "title": "Requested URL" },
+      "finalUrl": { "type": "string", "title": "Final URL" },
+      "ok": { "type": "boolean", "title": "Extracted OK" },
+      "statusCode": { "type": ["integer", "null"], "title": "HTTP Status" },
+      "redirected": { "type": "boolean", "title": "Redirected" },
+      "redirectHops": { "type": "integer", "title": "Redirect Hops" },
+      "redirectChain": { "type": "array", "title": "Redirect Chain" },
+      "contentType": { "type": ["string", "null"], "title": "Content-Type" },
+      "isHtml": { "type": "boolean", "title": "Is HTML" },
+      "title": { "type": ["string", "null"], "title": "Title" },
+      "description": { "type": ["string", "null"], "title": "Description" },
+      "canonicalUrl": { "type": ["string", "null"], "title": "Canonical URL" },
+      "language": { "type": ["string", "null"], "title": "Language" },
+      "publishedAt": { "type": ["string", "null"], "title": "Published At" },
+      "author": { "type": ["string", "null"], "title": "Author" },
+      "siteName": { "type": ["string", "null"], "title": "Site Name" },
+      "markdown": { "type": ["string", "null"], "title": "Markdown" },
+      "wordCount": { "type": "integer", "title": "Word Count" },
+      "estimatedTokens": { "type": "integer", "title": "Estimated Tokens" },
+      "internalLinksCount": { "type": "integer", "title": "Internal Links Count" },
+      "externalLinksCount": { "type": "integer", "title": "External Links Count" },
+      "internalLinks": { "type": "array", "title": "Internal Links" },
+      "externalLinks": { "type": "array", "title": "External Links" },
+      "llmsTxt": { "type": ["object", "null"], "title": "llms.txt Detection & Parsed Index" },
+      "skippedReason": { "type": ["string", "null"], "title": "Skipped Reason" },
+      "error": { "type": ["string", "null"], "title": "Error" },
+      "responseTimeMs": { "type": "integer", "title": "Response Time (ms)" },
+      "depth": { "type": "integer", "title": "Crawl Depth" },
+      "crawledAt": { "type": "string", "title": "Crawled At" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Extracted Markdown Pages",
+      "transformation": {
+        "fields": [
+          "finalUrl",
+          "ok",
+          "statusCode",
+          "title",
+          "language",
+          "wordCount",
+          "estimatedTokens",
+          "internalLinksCount",
+          "externalLinksCount",
+          "responseTimeMs"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "finalUrl": { "label": "Final URL", "format": "link" },
+          "ok": { "label": "OK", "format": "boolean" },
+          "statusCode": { "label": "Status", "format": "number" },
+          "title": { "label": "Title", "format": "text" },
+          "language": { "label": "Lang", "format": "text" },
+          "wordCount": { "label": "Words", "format": "number" },
+          "estimatedTokens": { "label": "Tokens", "format": "number" },
+          "internalLinksCount": { "label": "Internal Links", "format": "number" },
+          "externalLinksCount": { "label": "External Links", "format": "number" },
+          "responseTimeMs": { "label": "Time (ms)", "format": "number" }
+        }
+      }
+    }
+  }
+}

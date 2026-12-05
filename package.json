@@ -1,0 +1,24 @@
+{
+  "name": "fast-http-markdown-crawler",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-browser HTTP-to-Markdown web crawler with automatic /llms.txt & /llms-full.txt parsing, boilerplate stripping, metadata extraction, and token counts in 128 MB RAM.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/main.js",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.0",
+    "cheerio": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

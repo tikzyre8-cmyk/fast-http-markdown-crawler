@@ -1,0 +1,125 @@
+{
+  "title": "Fast HTTP Markdown Crawler Input",
+  "description": "Crawl single URLs, batches, same-domain trees, or sitemaps over pure HTTP in 128 MB RAM. Outputs clean LLM/RAG-ready Markdown, page metadata, word/token counts, internal/external links, and parsed /llms.txt + /llms-full.txt indexes.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs to Crawl",
+      "type": "array",
+      "description": "One or more HTTP/HTTPS URLs (or bare domains) to convert to Markdown. Automatically normalized and deduplicated.",
+      "editor": "stringList",
+      "prefill": [
+        "https://docs.apify.com/academy",
+        "https://modelcontextprotocol.io/introduction",
+        "https://hono.dev/docs/",
+        "https://simonwillison.net/",
+        "https://en.wikipedia.org/wiki/Model_Context_Protocol"
+      ],
+      "default": [
+        "https://docs.apify.com/academy",
+        "https://modelcontextprotocol.io/introduction",
+        "https://hono.dev/docs/",
+        "https://simonwillison.net/",
+        "https://en.wikipedia.org/wiki/Model_Context_Protocol"
+      ],
+      "sectionCaption": "1. Target URLs & Crawl Scope",
+      "sectionDescription": "Provide a single URL, a batch URL list, or enable same-domain / sitemap crawling."
+    },
+    "url": {
+      "title": "Single URL (Optional Shorthand)",
+      "type": "string",
+      "description": "Optional single URL shorthand (handy for single-page MCP tool calls from Claude, Cursor, or n8n). Overrides default urls when provided alone.",
+      "editor": "textfield"
+    },
+    "crawlMode": {
+      "title": "Crawl Mode",
+      "type": "string",
+      "description": "urls_only = crawl only the provided URL(s); same_domain = follow same-domain internal links up to maxDepth; sitemap = discover and crawl URLs from sitemap.xml / robots.txt.",
+      "editor": "select",
+      "enum": ["urls_only", "same_domain", "sitemap"],
+      "enumTitles": [
+        "Exact URLs Only",
+        "Same-Domain Link Crawl",
+        "Sitemap Discovery Crawl"
+      ],
+      "default": "urls_only"
+    },
+    "maxPages": {
+      "title": "Max Pages (Cost Cap)",
+      "type": "integer",
+      "description": "Maximum total pages to crawl and extract. Acts as a strict Pay-Per-Event spending cap ($0.001 / page).",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxDepth": {
+      "title": "Max Crawl Depth (Same-Domain Mode)",
+      "type": "integer",
+      "description": "Link depth when Crawl Mode is 'same_domain'. 0 = seed URLs only, 1 = seeds + direct internal links, etc.",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "detectLlmsTxt": {
+      "title": "Auto-Detect & Parse /llms.txt and /llms-full.txt",
+      "type": "boolean",
+      "description": "Automatically probe each target origin once for /llms.txt and /llms-full.txt and attach structured sections, links, and token counts.",
+      "default": true,
+      "sectionCaption": "2. Markdown Cleaning & llms.txt Discovery",
+      "sectionDescription": "Control boilerplate stripping, main-content extraction, and llms.txt discovery."
+    },
+    "stripBoilerplate": {
+      "title": "Strip Navigation, Footer, Ads & Cookie Banners",
+      "type": "boolean",
+      "description": "Remove <nav>, <footer>, <script>, <style>, UI copy buttons, cookie consent modals, and ad containers for clean RAG Markdown.",
+      "default": true
+    },
+    "extractMainContent": {
+      "title": "Focus on Main / Article Content",
+      "type": "boolean",
+      "description": "Automatically target <main>, [role=main], or <article> when present with substantial content. Disable to convert the entire <body>.",
+      "default": true
+    },
+    "includeLinks": {
+      "title": "Include Extracted Internal & External Links",
+      "type": "boolean",
+      "description": "Include deduplicated internalLinks and externalLinks URL arrays on each output record. Disable for ultra-compact MCP/LLM payloads.",
+      "default": true,
+      "sectionCaption": "3. Output & Performance Controls",
+      "sectionDescription": "Tune payload compactness, robots.txt compliance, concurrency, and strict HTTP timeouts."
+    },
+    "maxMarkdownChars": {
+      "title": "Max Markdown Characters (0 = Unlimited)",
+      "type": "integer",
+      "description": "Optional character cap to cleanly truncate long pages at paragraph/word boundaries for small LLM context windows (0 = no truncation).",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 500000
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt During Multi-Page Crawl",
+      "type": "boolean",
+      "description": "Skip following discovered links or sitemap URLs disallowed for User-agent: * in robots.txt (explicit seed URLs are still fetched).",
+      "default": true
+    },
+    "concurrency": {
+      "title": "HTTP Concurrency",
+      "type": "integer",
+      "description": "Maximum number of HTTP page requests executed in parallel.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutMs": {
+      "title": "Per-Request Timeout (ms)",
+      "type": "integer",
+      "description": "Strict HTTP timeout in milliseconds per page request.",
+      "default": 12000,
+      "minimum": 2000,
+      "maximum": 30000
+    }
+  },
+  "required": []
+}
