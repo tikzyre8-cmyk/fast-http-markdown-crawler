@@ -68,7 +68,11 @@ Click **Start** immediately using the built-in defaults, or paste this JSON:
 
 ---
 
-## Sample Output JSON (Verified Live Cloud Run)
+## Output Fields & Dataset Overview
+
+Every extracted URL is pushed to the default dataset with a built-in **Extracted Markdown Pages** table view (`Final URL`, `OK`, `Status`, `Title`, `Lang`, `Words`, `Tokens`, `Internal Links`, `External Links`, `Time (ms)`), plus a structured `RUN_SUMMARY` record in the Key-Value Store.
+
+### Sample Output JSON (Verified Live Cloud Run)
 
 ```json
 {
